@@ -13,25 +13,31 @@ const Login = ({ setCurrentView }: Props) => {
   const [message, formAction] = useActionState(login, null)
 
   return (
-    <div
-      className="max-w-sm w-full flex flex-col items-center"
-      data-testid="login-page"
-    >
-      <h1 className="text-large-semi uppercase mb-6">Welcome back</h1>
-      <p className="text-center text-base-regular text-ui-fg-base mb-8">
-        Sign in to access an enhanced shopping experience.
+    <div className="flex w-full max-w-md flex-col" data-testid="login-page">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#758078]">
+        Member access
       </p>
+
+      <h1 className="text-4xl font-medium tracking-[-0.04em] text-[#202320]">
+        Welcome back.
+      </h1>
+
+      <p className="mb-8 mt-4 max-w-sm text-base leading-7 text-[#686e68]">
+        Sign in to manage your details, saved addresses and recent orders.
+      </p>
+
       {message?.state === "verification_required" && (
         <div
-          className="w-full mb-6 text-center text-base-regular text-ui-fg-base bg-ui-bg-subtle border border-ui-border-base rounded-rounded p-4"
+          className="mb-6 w-full rounded-2xl border border-[#ccd8cc] bg-[#f0f5ef] p-4 text-sm leading-6 text-[#36443a]"
           data-testid="login-verification-message"
         >
           We sent a verification link to <strong>{message.email}</strong>.
           Please verify your email, then sign in.
         </div>
       )}
+
       <form className="w-full" action={formAction}>
-        <div className="flex flex-col w-full gap-y-2">
+        <div className="flex w-full flex-col gap-y-3">
           <Input
             label="Email"
             name="email"
@@ -41,6 +47,7 @@ const Login = ({ setCurrentView }: Props) => {
             required
             data-testid="email-input"
           />
+
           <Input
             label="Password"
             name="password"
@@ -50,25 +57,31 @@ const Login = ({ setCurrentView }: Props) => {
             data-testid="password-input"
           />
         </div>
+
         <ErrorMessage
           error={message?.state === "error" ? message.error : null}
           data-testid="login-error-message"
         />
-        <SubmitButton data-testid="sign-in-button" className="w-full mt-6">
+
+        <SubmitButton
+          data-testid="sign-in-button"
+          className="!mt-6 !h-12 !w-full !rounded-full !bg-[#202a23] !text-sm !font-medium !text-white hover:!bg-[#354239]"
+        >
           Sign in
         </SubmitButton>
       </form>
-      <span className="text-center text-ui-fg-base text-small-regular mt-6">
-        Not a member?{" "}
+
+      <div className="mt-7 border-t border-[#ebe7df] pt-6 text-sm text-[#686e68]">
+        New to Omnixa?{" "}
         <button
+          type="button"
           onClick={() => setCurrentView(LOGIN_VIEW.REGISTER)}
-          className="underline"
+          className="font-semibold text-[#35483a] underline decoration-[#aeb9b0] underline-offset-4 transition-colors hover:text-[#202320]"
           data-testid="register-button"
         >
-          Join us
+          Create an account
         </button>
-        .
-      </span>
+      </div>
     </div>
   )
 }

@@ -16,28 +16,31 @@ const Register = ({ setCurrentView }: Props) => {
   const [message, formAction] = useActionState(signup, null)
 
   return (
-    <div
-      className="max-w-sm flex flex-col items-center"
-      data-testid="register-page"
-    >
-      <h1 className="text-large-semi uppercase mb-6">
-        Become a Medusa Store Member
-      </h1>
-      <p className="text-center text-base-regular text-ui-fg-base mb-4">
-        Create your Medusa Store Member profile, and get access to an enhanced
-        shopping experience.
+    <div className="flex w-full max-w-lg flex-col" data-testid="register-page">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#758078]">
+        Omnixa membership
       </p>
+
+      <h1 className="text-4xl font-medium tracking-[-0.04em] text-[#202320]">
+        Create your account.
+      </h1>
+
+      <p className="mb-7 mt-4 max-w-md text-base leading-7 text-[#686e68]">
+        Save your details, follow your orders and enjoy a smoother checkout.
+      </p>
+
       {message?.state === "verification_required" && (
         <div
-          className="w-full mb-4 text-center text-base-regular text-ui-fg-base bg-ui-bg-subtle border border-ui-border-base rounded-rounded p-4"
+          className="mb-6 w-full rounded-2xl border border-[#ccd8cc] bg-[#f0f5ef] p-4 text-sm leading-6 text-[#36443a]"
           data-testid="register-verification-message"
         >
           We sent a verification link to <strong>{message.email}</strong>.
           Please check your inbox to verify your email, then sign in.
         </div>
       )}
-      <form className="w-full flex flex-col" action={formAction}>
-        <div className="flex flex-col w-full gap-y-2">
+
+      <form className="flex w-full flex-col" action={formAction}>
+        <div className="grid w-full gap-3 small:grid-cols-2">
           <Input
             label="First name"
             name="first_name"
@@ -45,6 +48,7 @@ const Register = ({ setCurrentView }: Props) => {
             autoComplete="given-name"
             data-testid="first-name-input"
           />
+
           <Input
             label="Last name"
             name="last_name"
@@ -52,6 +56,7 @@ const Register = ({ setCurrentView }: Props) => {
             autoComplete="family-name"
             data-testid="last-name-input"
           />
+
           <Input
             label="Email"
             name="email"
@@ -60,6 +65,7 @@ const Register = ({ setCurrentView }: Props) => {
             autoComplete="email"
             data-testid="email-input"
           />
+
           <Input
             label="Phone"
             name="phone"
@@ -67,50 +73,60 @@ const Register = ({ setCurrentView }: Props) => {
             autoComplete="tel"
             data-testid="phone-input"
           />
-          <Input
-            label="Password"
-            name="password"
-            required
-            type="password"
-            autoComplete="new-password"
-            data-testid="password-input"
-          />
+
+          <div className="small:col-span-2">
+            <Input
+              label="Password"
+              name="password"
+              required
+              type="password"
+              autoComplete="new-password"
+              data-testid="password-input"
+            />
+          </div>
         </div>
+
         <ErrorMessage
           error={message?.state === "error" ? message.error : null}
           data-testid="register-error"
         />
-        <span className="text-center text-ui-fg-base text-small-regular mt-6">
-          By creating an account, you agree to Medusa Store&apos;s{" "}
+
+        <p className="mt-5 text-xs leading-5 text-[#777d77]">
+          By creating an account, you agree to Omnixa&apos;s{" "}
           <LocalizedClientLink
             href="/content/privacy-policy"
-            className="underline"
+            className="font-medium underline underline-offset-4"
           >
             Privacy Policy
           </LocalizedClientLink>{" "}
           and{" "}
           <LocalizedClientLink
             href="/content/terms-of-use"
-            className="underline"
+            className="font-medium underline underline-offset-4"
           >
             Terms of Use
           </LocalizedClientLink>
           .
-        </span>
-        <SubmitButton className="w-full mt-6" data-testid="register-button">
-          Join
+        </p>
+
+        <SubmitButton
+          className="!mt-6 !h-12 !w-full !rounded-full !bg-[#202a23] !text-sm !font-medium !text-white hover:!bg-[#354239]"
+          data-testid="register-button"
+        >
+          Create account
         </SubmitButton>
       </form>
-      <span className="text-center text-ui-fg-base text-small-regular mt-6">
-        Already a member?{" "}
+
+      <div className="mt-7 border-t border-[#ebe7df] pt-6 text-sm text-[#686e68]">
+        Already have an account?{" "}
         <button
+          type="button"
           onClick={() => setCurrentView(LOGIN_VIEW.SIGN_IN)}
-          className="underline"
+          className="font-semibold text-[#35483a] underline decoration-[#aeb9b0] underline-offset-4 transition-colors hover:text-[#202320]"
         >
           Sign in
         </button>
-        .
-      </span>
+      </div>
     </div>
   )
 }
