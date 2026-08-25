@@ -5,8 +5,8 @@ import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 export const metadata: Metadata = {
-  title: "Cart",
-  description: "View your cart",
+  title: "Your Bag | Omnixa",
+  description: "Review your Omnixa selection and continue to checkout.",
 }
 
 export default async function Cart() {

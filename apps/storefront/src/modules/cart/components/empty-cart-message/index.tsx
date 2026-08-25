@@ -1,24 +1,31 @@
-import { Heading, Text } from "@modules/common/components/ui"
-
-import InteractiveLink from "@modules/common/components/interactive-link"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 const EmptyCartMessage = () => {
   return (
-    <div className="py-48 px-2 flex flex-col justify-center items-start" data-testid="empty-cart-message">
-      <Heading
-        level="h1"
-        className="flex flex-row text-3xl-regular gap-x-2 items-baseline"
+    <section
+      className="flex min-h-[460px] flex-col items-center justify-center rounded-[2rem] border border-[#ded9cf] bg-white px-6 py-20 text-center"
+      data-testid="empty-cart-message"
+    >
+      <span className="rounded-full bg-[#f3efe7] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#806b50]">
+        Your bag is empty
+      </span>
+
+      <h2 className="mt-7 text-4xl font-medium tracking-[-0.04em] text-[#202320]">
+        Ready to find something considered?
+      </h2>
+
+      <p className="mt-5 max-w-lg text-sm leading-7 text-[#747873]">
+        Explore the Omnixa collection and add the pieces that fit naturally
+        into your everyday life.
+      </p>
+
+      <LocalizedClientLink
+        href="/store"
+        className="mt-9 inline-flex min-h-12 items-center justify-center rounded-full bg-[#171a19] px-7 text-sm font-medium text-white transition-colors hover:bg-[#343834]"
       >
-        Cart
-      </Heading>
-      <Text className="text-base-regular mt-4 mb-6 max-w-[32rem]">
-        You don&apos;t have anything in your cart. Let&apos;s change that, use
-        the link below to start browsing our products.
-      </Text>
-      <div>
-        <InteractiveLink href="/store">Explore products</InteractiveLink>
-      </div>
-    </div>
+        Explore the collection
+      </LocalizedClientLink>
+    </section>
   )
 }
 
