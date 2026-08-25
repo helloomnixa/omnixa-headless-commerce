@@ -1,7 +1,6 @@
 import { Container, Heading, Text } from "@modules/common/components/ui"
 
 import { isStripeLike, paymentInfoMap } from "@lib/constants"
-import Divider from "@modules/common/components/divider"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 
@@ -11,52 +10,80 @@ type PaymentDetailsProps = {
 
 const PaymentDetails = ({ order }: PaymentDetailsProps) => {
   const payment = order.payment_collections?.[0].payments?.[0]
+  const paymentInfo = payment
+    ? paymentInfoMap[payment.provider_id]
+    : undefined
 
   return (
-    <div>
-      <Heading level="h2" className="flex flex-row text-3xl-regular my-6">
-        Payment
-      </Heading>
-      <div>
+    <section className="rounded-[2rem] border border-[#e2ddd4] bg-white p-6">
+      <div className="mb-6 flex items-center justify-between border-b border-[#ebe7df] pb-4">
+        <Heading
+          level="h2"
+          className="text-xl font-medium tracking-[-0.02em] text-[#202320]"
+        >
+          Payment
+        </Heading>
+
         {payment && (
-          <div className="flex items-start gap-x-1 w-full">
-            <div className="flex flex-col w-1/3">
-              <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                Payment method
-              </Text>
-              <Text
-                className="txt-medium text-ui-fg-subtle"
-                data-testid="payment-method"
-              >
-                {paymentInfoMap[payment.provider_id].title}
-              </Text>
-            </div>
-            <div className="flex flex-col w-2/3">
-              <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                Payment details
-              </Text>
-              <div className="flex gap-2 txt-medium text-ui-fg-subtle items-center">
-                <Container className="flex items-center h-7 w-fit p-2 bg-ui-button-neutral-hover">
-                  {paymentInfoMap[payment.provider_id].icon}
-                </Container>
-                <Text data-testid="payment-amount">
-                  {isStripeLike(payment.provider_id) && payment.data?.card_last4
-                    ? `**** **** **** ${payment.data.card_last4}`
-                    : `${convertToLocale({
-                        amount: payment.amount,
-                        currency_code: order.currency_code,
-                      })} paid at ${new Date(
-                        payment.created_at ?? ""
-                      ).toLocaleString()}`}
-                </Text>
-              </div>
-            </div>
-          </div>
+          <span className="rounded-full bg-[#eef2ed] px-3 py-1 text-xs font-medium text-[#58685b]">
+            Paid
+          </span>
         )}
       </div>
 
-      <Divider className="mt-8" />
-    </div>
+      {payment ? (
+        <div className="grid gap-6">
+          <div>
+            <Text className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#858b85]">
+              Payment method
+            </Text>
+
+            <div className="flex items-center gap-3">
+              {paymentInfo?.icon && (
+                <Container className="flex h-9 w-11 items-center justify-center rounded-lg border border-[#e2ddd4] bg-[#faf9f6] p-2 shadow-none">
+                  {paymentInfo.icon}
+                </Container>
+              )}
+
+              <Text
+                className="text-sm font-medium text-[#202320]"
+                data-testid="payment-method"
+              >
+                {paymentInfo?.title || "Payment"}
+              </Text>
+            </div>
+          </div>
+
+          <div>
+            <Text className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#858b85]">
+              Payment details
+            </Text>
+
+            <Text
+              className="text-sm leading-6 text-[#555b55]"
+              data-testid="payment-amount"
+            >
+              {isStripeLike(payment.provider_id) && payment.data?.card_last4
+                ? `**** **** **** ${payment.data.card_last4}`
+                : `${convertToLocale({
+                    amount: payment.amount,
+                    currency_code: order.currency_code,
+                  })} paid on ${new Date(
+                    payment.created_at ?? ""
+                  ).toLocaleDateString("en", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })}`}
+            </Text>
+          </div>
+        </div>
+      ) : (
+        <Text className="text-sm text-[#737973]">
+          Payment information is being processed.
+        </Text>
+      )}
+    </section>
   )
 }
 
