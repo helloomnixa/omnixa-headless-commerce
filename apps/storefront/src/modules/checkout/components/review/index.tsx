@@ -21,12 +21,12 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
     (cart.payment_collection || paidByGiftcard)
 
   return (
-    <div className="bg-white">
+    <div className="rounded-[1.5rem] border border-[#e5e1d9] bg-[#faf9f6] p-5 shadow-[0_16px_45px_rgba(32,35,32,0.04)] small:p-6">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row text-3xl-regular gap-x-2 items-baseline",
+            "flex flex-row items-baseline gap-x-2 text-2xl font-medium tracking-[-0.025em] text-[#202320]",
             {
               "opacity-50 pointer-events-none select-none": !isOpen,
             }
@@ -42,7 +42,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
                 By clicking the Place Order button, you confirm that you have
                 read, understand and accept our Terms of Use, Terms of Sale and
-                Returns Policy and acknowledge that you have read Medusa
+                Returns Policy and acknowledge that you have read Omnixa
                 Store&apos;s Privacy Policy.
               </Text>
             </div>

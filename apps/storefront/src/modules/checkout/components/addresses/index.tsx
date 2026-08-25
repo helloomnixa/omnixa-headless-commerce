@@ -40,11 +40,11 @@ const Addresses = ({
   const [message, formAction] = useActionState(setAddresses, null)
 
   return (
-    <div className="bg-white">
+    <div className="rounded-[1.5rem] border border-[#e5e1d9] bg-[#faf9f6] p-5 shadow-[0_16px_45px_rgba(32,35,32,0.04)] small:p-6">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
-          className="flex flex-row text-3xl-regular gap-x-2 items-baseline"
+          className="flex flex-row items-baseline gap-x-2 text-2xl font-medium tracking-[-0.025em] text-[#202320]"
         >
           Shipping Address
           {!isOpen && <CheckCircleSolid />}
@@ -53,7 +53,7 @@ const Addresses = ({
           <Text>
             <button
               onClick={handleEdit}
-              className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
+              className="font-medium text-[#58685b] transition-colors hover:text-[#202320]"
               data-testid="edit-address-button"
             >
               Edit
@@ -83,7 +83,7 @@ const Addresses = ({
                 <BillingAddress cart={cart} />
               </div>
             )}
-            <SubmitButton className="mt-6" data-testid="submit-address-button">
+            <SubmitButton className="!mt-6 !h-12 !rounded-full !bg-[#171a19] !px-7 !text-sm !font-medium !text-white hover:!bg-[#303532]" data-testid="submit-address-button">
               Continue to delivery
             </SubmitButton>
             <ErrorMessage error={message} data-testid="address-error-message" />

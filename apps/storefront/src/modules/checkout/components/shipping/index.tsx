@@ -152,12 +152,12 @@ const Shipping: React.FC<ShippingProps> = ({
   }, [isOpen])
 
   return (
-    <div className="bg-white">
+    <div className="rounded-[1.5rem] border border-[#e5e1d9] bg-[#faf9f6] p-5 shadow-[0_16px_45px_rgba(32,35,32,0.04)] small:p-6">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row text-3xl-regular gap-x-2 items-baseline",
+            "flex flex-row items-baseline gap-x-2 text-2xl font-medium tracking-[-0.025em] text-[#202320]",
             {
               "opacity-50 pointer-events-none select-none":
                 !isOpen && cart.shipping_methods?.length === 0,
@@ -176,7 +176,7 @@ const Shipping: React.FC<ShippingProps> = ({
             <Text>
               <button
                 onClick={handleEdit}
-                className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
+                className="font-medium text-[#58685b] transition-colors hover:text-[#202320]"
                 data-testid="edit-delivery-button"
               >
                 Edit
@@ -373,7 +373,7 @@ const Shipping: React.FC<ShippingProps> = ({
             />
             <Button
               size="large"
-              className="mt"
+              className="!mt-6 !h-12 !rounded-full !bg-[#171a19] !px-7 !text-sm !font-medium !text-white hover:!bg-[#303532]"
               onClick={handleSubmit}
               isLoading={isLoading}
               disabled={!cart.shipping_methods?.[0]}
