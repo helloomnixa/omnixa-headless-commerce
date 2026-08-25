@@ -6,9 +6,9 @@ import { listCollections } from "@lib/data/collections"
 import { getRegion } from "@lib/data/regions"
 
 export const metadata: Metadata = {
-  title: "Medusa Next.js Starter Template",
+  title: "Omnixa | Modern Essentials",
   description:
-    "A performant frontend ecommerce starter template with Next.js 15 and Medusa.",
+    "A considered collection of modern essentials, designed for everyday living.",
 }
 
 export default async function Home(props: {
@@ -31,7 +31,7 @@ export default async function Home(props: {
   return (
     <>
       <Hero />
-      <div className="py-12">
+      <div id="featured" className="bg-[#faf9f6] py-16 small:py-24">
         <ul className="flex flex-col gap-x-6">
           <FeaturedProducts collections={collections} region={region} />
         </ul>

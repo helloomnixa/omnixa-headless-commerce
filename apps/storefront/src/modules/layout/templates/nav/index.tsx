@@ -28,10 +28,10 @@ export default async function Nav() {
           <div className="flex items-center h-full">
             <LocalizedClientLink
               href="/"
-              className="txt-compact-xlarge-plus hover:text-ui-fg-base uppercase"
+              className="text-lg font-semibold tracking-[0.32em] text-[#171a19] uppercase hover:text-black"
               data-testid="nav-store-link"
             >
-              Medusa Store
+              Omnixa
             </LocalizedClientLink>
           </div>
 
