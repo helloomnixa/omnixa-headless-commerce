@@ -77,20 +77,53 @@ export default function ProductActions({
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString())
-    const value = isValidVariant ? selectedVariant?.id : null
 
-    if (params.get("v_id") === value) {
-      return
+    const colorOption = product.options?.find(
+      (option) => option.title?.trim().toLowerCase() === "color"
+    )
+
+    const selectedColor = colorOption
+      ? options[colorOption.id]
+      : undefined
+
+    if (selectedColor) {
+      params.set("color", selectedColor)
+    } else {
+      params.delete("color")
     }
 
-    if (value) {
-      params.set("v_id", value)
+    const selectedVariantId = isValidVariant
+      ? selectedVariant?.id
+      : undefined
+
+    if (selectedVariantId) {
+      params.set("v_id", selectedVariantId)
     } else {
       params.delete("v_id")
     }
 
-    router.replace(pathname + "?" + params.toString())
-  }, [selectedVariant, isValidVariant])
+    const queryString = params.toString()
+    const nextPath = queryString
+      ? `${pathname}?${queryString}`
+      : pathname
+
+    const currentQuery = searchParams.toString()
+    const currentPath = currentQuery
+      ? `${pathname}?${currentQuery}`
+      : pathname
+
+    if (nextPath !== currentPath) {
+      router.replace(nextPath, { scroll: false })
+    }
+  }, [
+    isValidVariant,
+    options,
+    pathname,
+    product.options,
+    router,
+    searchParams,
+    selectedVariant,
+  ])
 
   // check if the selected variant is in stock
   const inStock = useMemo(() => {

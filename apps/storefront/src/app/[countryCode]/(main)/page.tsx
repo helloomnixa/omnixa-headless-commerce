@@ -14,15 +14,16 @@ export const metadata: Metadata = {
 export default async function Home(props: {
   params: Promise<{ countryCode: string }>
 }) {
-  const params = await props.params
+  const { countryCode } = await props.params
 
-  const { countryCode } = params
+  const [region, collectionsResult] = await Promise.all([
+    getRegion(countryCode),
+    listCollections({
+      fields: "id,handle,title",
+    }),
+  ])
 
-  const region = await getRegion(countryCode)
-
-  const { collections } = await listCollections({
-    fields: "id, handle, title",
-  })
+  const { collections } = collectionsResult
 
   if (!collections || !region) {
     return null

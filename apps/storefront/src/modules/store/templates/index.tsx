@@ -49,9 +49,9 @@ const StoreTemplate = ({
       >
         <aside className="border-b border-[#ded9cf] pb-8 small:sticky small:top-24 small:self-start small:border-b-0 small:border-r small:pb-0 small:pr-8">
           <p className="mb-7 text-xs font-semibold uppercase tracking-[0.2em] text-[#202320]">
-            Refine
+            Sort products
           </p>
-          <RefinementList sortBy={sort} />
+          <RefinementList sortBy={sort} hideOptionsPicker />
         </aside>
 
         <section className="min-w-0">

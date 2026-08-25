@@ -7,13 +7,15 @@ import { HttpTypes } from "@medusajs/types"
 
 type Props = {
   params: Promise<{ countryCode: string; handle: string }>
-  searchParams: Promise<{ v_id?: string }>
+  searchParams: Promise<{ v_id?: string; color?: string }>
 }
 
 export async function generateStaticParams() {
   try {
     const countryCodes = await listRegions().then((regions) =>
-      regions?.map((r) => r.countries?.map((c) => c.iso_2)).flat()
+      regions?.map((region) =>
+        region.countries?.map((country) => country.iso_2)
+      ).flat()
     )
 
     if (!countryCodes) {
@@ -48,30 +50,93 @@ export async function generateStaticParams() {
         error instanceof Error ? error.message : "Unknown error"
       }.`
     )
+
     return []
   }
 }
 
 function getImagesForVariant(
   product: HttpTypes.StoreProduct,
-  selectedVariantId?: string
+  selectedVariantId?: string,
+  selectedColorQuery?: string
 ) {
-  if (!selectedVariantId || !product.variants) {
-    return product.images
+  const productImages = product.images ?? []
+
+  const normalizedColor = selectedColorQuery
+    ?.trim()
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+
+  if (normalizedColor) {
+    const selectedColorImages = productImages.filter((image) =>
+      image.url?.toLowerCase().includes(normalizedColor)
+    )
+
+    if (selectedColorImages.length > 0) {
+      return selectedColorImages
+    }
   }
 
-  const variant = product.variants!.find((v) => v.id === selectedVariantId)
-  if (!variant || !variant.images?.length) {
-    return product.images
+  if (!selectedVariantId || !product.variants?.length) {
+    return productImages
   }
 
-  const imageIdsMap = new Map(variant.images!.map((i) => [i.id, true]))
-  return product.images?.filter((i) => imageIdsMap.has(i.id)) ?? null
+  const variant = product.variants.find(
+    (productVariant) => productVariant.id === selectedVariantId
+  )
+
+  if (!variant) {
+    return productImages
+  }
+
+  const associatedImageIds = new Set(
+    (variant.images ?? []).map((image) => image.id)
+  )
+
+  const associatedImages = productImages.filter((image) =>
+    associatedImageIds.has(image.id)
+  )
+
+  if (
+    associatedImages.length > 0 &&
+    associatedImages.length < productImages.length
+  ) {
+    return associatedImages
+  }
+
+  const colorOption = product.options?.find(
+    (option) => option.title?.trim().toLowerCase() === "color"
+  )
+
+  const selectedColor = variant.options
+    ?.find((option) => option.option_id === colorOption?.id)
+    ?.value?.trim()
+    .toLowerCase()
+
+  if (selectedColor) {
+    const normalizedColor = selectedColor.replace(/\s+/g, "-")
+
+    const matchingColorImages = productImages.filter((image) => {
+      const imageUrl = image.url?.toLowerCase() ?? ""
+
+      return (
+        imageUrl.includes(selectedColor) ||
+        imageUrl.includes(normalizedColor)
+      )
+    })
+
+    if (matchingColorImages.length > 0) {
+      return matchingColorImages
+    }
+  }
+
+  return associatedImages.length > 0
+    ? associatedImages
+    : productImages
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
-  const { handle } = params
   const region = await getRegion(params.countryCode)
 
   if (!region) {
@@ -80,7 +145,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   const product = await listProducts({
     countryCode: params.countryCode,
-    queryParams: { handle },
+    queryParams: { handle: params.handle },
   }).then(({ response }) => response.products[0])
 
   if (!product) {
@@ -88,11 +153,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${product.title} | Medusa Store`,
-    description: `${product.title}`,
+    title: `${product.title} | Omnixa`,
+    description: product.subtitle || product.title,
     openGraph: {
-      title: `${product.title} | Medusa Store`,
-      description: `${product.title}`,
+      title: `${product.title} | Omnixa`,
+      description: product.subtitle || product.title,
       images: product.thumbnail ? [product.thumbnail] : [],
     },
   }
@@ -100,32 +165,32 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function ProductPage(props: Props) {
   const params = await props.params
-  const region = await getRegion(params.countryCode)
   const searchParams = await props.searchParams
 
-  const selectedVariantId = searchParams.v_id
+  const [region, pricedProduct] = await Promise.all([
+    getRegion(params.countryCode),
+    listProducts({
+      countryCode: params.countryCode,
+      queryParams: { handle: params.handle },
+    }).then(({ response }) => response.products[0]),
+  ])
 
-  if (!region) {
+  if (!region || !pricedProduct) {
     notFound()
   }
 
-  const pricedProduct = await listProducts({
-    countryCode: params.countryCode,
-    queryParams: { handle: params.handle },
-  }).then(({ response }) => response.products[0])
-
-  if (!pricedProduct) {
-    notFound()
-  }
-
-  const images = getImagesForVariant(pricedProduct, selectedVariantId)
+  const images = getImagesForVariant(
+    pricedProduct,
+    searchParams.v_id,
+    searchParams.color
+  )
 
   return (
     <ProductTemplate
       product={pricedProduct}
       region={region}
       countryCode={params.countryCode}
-      images={images ?? []}
+      images={images}
     />
   )
 }

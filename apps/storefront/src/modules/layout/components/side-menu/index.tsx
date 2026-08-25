@@ -21,8 +21,8 @@ const SideMenuItems = {
 
 type SideMenuProps = {
   regions: HttpTypes.StoreRegion[] | null
-  locales: Locale[] | null
-  currentLocale: string | null
+  locales?: Locale[] | null
+  currentLocale?: string | null
 }
 
 const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
@@ -98,7 +98,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                           <LanguageSelect
                             toggleState={languageToggleState}
                             locales={locales}
-                            currentLocale={currentLocale}
+                            currentLocale={currentLocale ?? null}
                           />
                           <ArrowRightMini
                             className={clx(
