@@ -22,25 +22,65 @@ const StoreTemplate = ({
   const sort = sortBy || "created_at"
 
   return (
-    <div
-      className="flex flex-col small:flex-row small:items-start py-6 content-container"
-      data-testid="category-container"
-    >
-      <RefinementList sortBy={sort} />
-      <div className="w-full">
-        <div className="mb-8 text-2xl-semi">
-          <h1 data-testid="store-page-title">All products</h1>
+    <main className="min-h-screen bg-[#faf9f6]">
+      <section className="border-b border-[#ded9cf] bg-[#f3efe7]">
+        <div className="content-container py-16 small:py-24">
+          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#806b50]">
+            The complete collection
+          </p>
+
+          <h1
+            className="max-w-3xl text-5xl font-medium tracking-[-0.05em] text-[#202320] small:text-6xl"
+            data-testid="store-page-title"
+          >
+            Designed for the way you live.
+          </h1>
+
+          <p className="mt-6 max-w-2xl text-base leading-7 text-[#747873]">
+            Explore every Omnixa piece, selected to bring lasting quality,
+            quiet character, and considered function into everyday life.
+          </p>
         </div>
-        <Suspense fallback={<SkeletonProductGrid />}>
-          <PaginatedProducts
-            sortBy={sort}
-            page={pageNumber}
-            countryCode={countryCode}
-            optionValueIds={optionValueIds}
-          />
-        </Suspense>
+      </section>
+
+      <div
+        className="content-container grid gap-10 py-12 small:grid-cols-[220px_minmax(0,1fr)] small:py-20"
+        data-testid="category-container"
+      >
+        <aside className="border-b border-[#ded9cf] pb-8 small:sticky small:top-24 small:self-start small:border-b-0 small:border-r small:pb-0 small:pr-8">
+          <p className="mb-7 text-xs font-semibold uppercase tracking-[0.2em] text-[#202320]">
+            Refine
+          </p>
+          <RefinementList sortBy={sort} />
+        </aside>
+
+        <section className="min-w-0">
+          <div className="mb-9 flex items-end justify-between border-b border-[#ded9cf] pb-5">
+            <div>
+              <p className="text-xs uppercase tracking-[0.18em] text-[#8a8e89]">
+                Omnixa catalogue
+              </p>
+              <h2 className="mt-2 text-2xl font-medium tracking-[-0.025em] text-[#202320]">
+                All products
+              </h2>
+            </div>
+
+            <span className="hidden text-xs text-[#8a8e89] small:block">
+              Curated essentials
+            </span>
+          </div>
+
+          <Suspense fallback={<SkeletonProductGrid />}>
+            <PaginatedProducts
+              sortBy={sort}
+              page={pageNumber}
+              countryCode={countryCode}
+              optionValueIds={optionValueIds}
+            />
+          </Suspense>
+        </section>
       </div>
-    </div>
+    </main>
   )
 }
 
