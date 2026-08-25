@@ -1,157 +1,121 @@
-import { listCategories } from "@lib/data/categories";
-import { listCollections } from "@lib/data/collections";
-import { Text, clx } from "@modules/common/components/ui";
-
-import LocalizedClientLink from "@modules/common/components/localized-client-link";
-import MedusaCTA from "@modules/layout/components/medusa-cta";
+import { listCategories } from "@lib/data/categories"
+import { listCollections } from "@lib/data/collections"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export default async function Footer() {
   const { collections } = await listCollections({
     fields: "*products",
-  });
-  const productCategories = await listCategories();
+  })
+  const productCategories = await listCategories()
 
   return (
-    <footer className="border-t border-ui-border-base w-full">
-      <div className="content-container flex flex-col w-full">
-        <div className="flex flex-col gap-y-6 xsmall:flex-row items-start justify-between py-40">
-          <div>
+    <footer className="w-full border-t border-[#303431] bg-[#171a19] text-[#f5f1e8]">
+      <div className="content-container">
+        <div className="grid gap-14 py-20 small:grid-cols-[1.4fr_0.8fr_0.8fr_0.8fr] small:py-28">
+          <div className="max-w-md">
             <LocalizedClientLink
               href="/"
-              className="txt-compact-xlarge-plus text-ui-fg-subtle hover:text-ui-fg-base uppercase"
+              className="text-2xl font-semibold uppercase tracking-[0.32em] text-white"
             >
-              Medusa Store
+              Omnixa
             </LocalizedClientLink>
-          </div>
-          <div className="text-small-regular gap-10 md:gap-x-16 grid grid-cols-2 sm:grid-cols-3">
-            {productCategories && productCategories?.length > 0 && (
-              <div className="flex flex-col gap-y-2">
-                <span className="txt-small-plus txt-ui-fg-base">
-                  Categories
-                </span>
-                <ul
-                  className="grid grid-cols-1 gap-2"
-                  data-testid="footer-categories"
-                >
-                  {productCategories?.slice(0, 6).map((c) => {
-                    if (c.parent_category) {
-                      return;
-                    }
 
-                    const children =
-                      c.category_children?.map((child) => ({
-                        name: child.name,
-                        handle: child.handle,
-                        id: child.id,
-                      })) || null;
+            <p className="mt-7 max-w-sm text-sm leading-7 text-[#aeb3af]">
+              Thoughtful essentials for modern living. Selected for quality,
+              designed for simplicity, and made to remain relevant.
+            </p>
 
-                    return (
-                      <li
-                        className="flex flex-col gap-2 text-ui-fg-subtle txt-small"
-                        key={c.id}
-                      >
-                        <LocalizedClientLink
-                          className={clx(
-                            "hover:text-ui-fg-base",
-                            children && "txt-small-plus"
-                          )}
-                          href={`/categories/${c.handle}`}
-                          data-testid="category-link"
-                        >
-                          {c.name}
-                        </LocalizedClientLink>
-                        {children && (
-                          <ul className="grid grid-cols-1 ml-3 gap-2">
-                            {children &&
-                              children.map((child) => (
-                                <li key={child.id}>
-                                  <LocalizedClientLink
-                                    className="hover:text-ui-fg-base"
-                                    href={`/categories/${child.handle}`}
-                                    data-testid="category-link"
-                                  >
-                                    {child.name}
-                                  </LocalizedClientLink>
-                                </li>
-                              ))}
-                          </ul>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
-            {collections && collections.length > 0 && (
-              <div className="flex flex-col gap-y-2">
-                <span className="txt-small-plus txt-ui-fg-base">
-                  Collections
-                </span>
-                <ul
-                  className={clx(
-                    "grid grid-cols-1 gap-2 text-ui-fg-subtle txt-small",
-                    {
-                      "grid-cols-2": (collections?.length || 0) > 3,
-                    }
-                  )}
-                >
-                  {collections?.slice(0, 6).map((c) => (
-                    <li key={c.id}>
-                      <LocalizedClientLink
-                        className="hover:text-ui-fg-base"
-                        href={`/collections/${c.handle}`}
-                      >
-                        {c.title}
-                      </LocalizedClientLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            <div className="flex flex-col gap-y-2">
-              <span className="txt-small-plus txt-ui-fg-base">Medusa</span>
-              <ul className="grid grid-cols-1 gap-y-2 text-ui-fg-subtle txt-small">
-                <li>
-                  <a
-                    href="https://github.com/medusajs"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ui-fg-base"
-                  >
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://docs.medusajs.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ui-fg-base"
-                  >
-                    Documentation
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/medusajs/dtc-starter"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ui-fg-base"
-                  >
-                    Source code
-                  </a>
-                </li>
-              </ul>
+            <div className="mt-9 flex flex-wrap gap-2">
+              <span className="rounded-full border border-[#424743] px-4 py-2 text-[10px] uppercase tracking-[0.18em] text-[#c8cdc9]">
+                Secure checkout
+              </span>
+              <span className="rounded-full border border-[#424743] px-4 py-2 text-[10px] uppercase tracking-[0.18em] text-[#c8cdc9]">
+                Easy returns
+              </span>
             </div>
           </div>
+
+          <div>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+              Categories
+            </p>
+            <ul className="space-y-3 text-sm text-[#aeb3af]">
+              {productCategories
+                ?.filter((category) => !category.parent_category)
+                .slice(0, 6)
+                .map((category) => (
+                  <li key={category.id}>
+                    <LocalizedClientLink
+                      href={`/categories/${category.handle}`}
+                      className="transition-colors hover:text-white"
+                    >
+                      {category.name}
+                    </LocalizedClientLink>
+                  </li>
+                ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+              Collections
+            </p>
+            <ul className="space-y-3 text-sm text-[#aeb3af]">
+              {collections?.slice(0, 6).map((collection) => (
+                <li key={collection.id}>
+                  <LocalizedClientLink
+                    href={`/collections/${collection.handle}`}
+                    className="transition-colors hover:text-white"
+                  >
+                    {collection.title}
+                  </LocalizedClientLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+              Customer care
+            </p>
+            <ul className="space-y-3 text-sm text-[#aeb3af]">
+              <li>
+                <LocalizedClientLink
+                  href="/store"
+                  className="transition-colors hover:text-white"
+                >
+                  Shop all
+                </LocalizedClientLink>
+              </li>
+              <li>
+                <LocalizedClientLink
+                  href="/account"
+                  className="transition-colors hover:text-white"
+                >
+                  My account
+                </LocalizedClientLink>
+              </li>
+              <li>
+                <LocalizedClientLink
+                  href="/cart"
+                  className="transition-colors hover:text-white"
+                >
+                  Shopping bag
+                </LocalizedClientLink>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div className="flex w-full mb-16 justify-between text-ui-fg-muted">
-          <Text className="txt-compact-small">
-            © {new Date().getFullYear()} Medusa Store. All rights reserved.
-          </Text>
-          <MedusaCTA />
+
+        <div className="flex flex-col gap-4 border-t border-[#303431] py-7 text-xs text-[#858b86] small:flex-row small:items-center small:justify-between">
+          <p>
+            © {new Date().getFullYear()} Omnixa. All rights reserved.
+          </p>
+          <p className="uppercase tracking-[0.16em]">
+            Independent headless commerce experience
+          </p>
         </div>
       </div>
     </footer>
-  );
+  )
 }
