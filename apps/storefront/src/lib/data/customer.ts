@@ -94,6 +94,7 @@ export async function signup(
     first_name: formData.get("first_name") as string,
     last_name: formData.get("last_name") as string,
     phone: formData.get("phone") as string,
+    marketing_opt_in: formData.get("marketing_opt_in") === "true",
   }
 
   try {
@@ -202,6 +203,15 @@ async function completeLogin(
           first_name: pending?.first_name,
           last_name: pending?.last_name,
           phone: pending?.phone,
+          metadata: {
+            marketing_opt_in:
+              (
+                pending as
+                  | { marketing_opt_in?: boolean }
+                  | null
+                  | undefined
+              )?.marketing_opt_in ?? false,
+          },
         },
         {},
         { authorization: `Bearer ${token}` }

@@ -86,7 +86,18 @@ const Register = ({ setCurrentView }: Props) => {
           </div>
         </div>
 
-        <ErrorMessage
+        <label className="mt-5 flex cursor-pointer items-start gap-3 text-left">
+          <input
+            name="marketing_opt_in"
+            type="checkbox"
+            value="true"
+            className="mt-1 h-4 w-4 accent-[#171714]"
+            data-testid="marketing-opt-in"
+          />
+          <span className="text-sm leading-6 text-[#625e56]">
+            Email me about new arrivals, exclusive products and special offers.
+          </span>
+        </label>        <ErrorMessage
           error={message?.state === "error" ? message.error : null}
           data-testid="register-error"
         />
