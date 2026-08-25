@@ -1,5 +1,4 @@
 import { HttpTypes } from "@medusajs/types"
-import { Heading, Text } from "@modules/common/components/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 type ProductInfoProps = {
@@ -9,29 +8,37 @@ type ProductInfoProps = {
 const ProductInfo = ({ product }: ProductInfoProps) => {
   return (
     <div id="product-info">
-      <div className="flex flex-col gap-y-4 lg:max-w-[500px] mx-auto">
+      <div className="flex flex-col">
+        <div className="flex items-center gap-3">
+          <span className="h-px w-8 bg-[#b49a78]" />
+          <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#806b50]">
+            Omnixa selection
+          </span>
+        </div>
+
         {product.collection && (
           <LocalizedClientLink
             href={`/collections/${product.collection.handle}`}
-            className="text-medium text-ui-fg-muted hover:text-ui-fg-subtle"
+            className="mt-6 w-fit text-xs uppercase tracking-[0.16em] text-[#858982] transition-colors hover:text-[#202320]"
           >
             {product.collection.title}
           </LocalizedClientLink>
         )}
-        <Heading
-          level="h2"
-          className="text-3xl leading-10 text-ui-fg-base"
+
+        <h1
+          className="mt-3 text-4xl font-medium leading-[1.04] tracking-[-0.045em] text-[#202320] small:text-5xl"
           data-testid="product-title"
         >
           {product.title}
-        </Heading>
+        </h1>
 
-        <Text
-          className="text-medium text-ui-fg-subtle whitespace-pre-line"
+        <p
+          className="mt-6 whitespace-pre-line text-sm leading-7 text-[#6f736e]"
           data-testid="product-description"
         >
-          {product.description}
-        </Text>
+          {product.description ||
+            "A considered essential selected for its quality, function, and lasting character."}
+        </p>
       </div>
     </div>
   )

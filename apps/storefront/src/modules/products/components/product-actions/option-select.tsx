@@ -19,35 +19,37 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
   "data-testid": dataTestId,
   disabled,
 }) => {
-  const filteredOptions = (option.values ?? []).map((v) => v.value)
+  const filteredOptions = (option.values ?? []).map((value) => value.value)
 
   return (
     <div className="flex flex-col gap-y-3">
-      <span className="text-sm">Select {title}</span>
+      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#646863]">
+        Select {title}
+      </span>
+
       <div
-        className="flex flex-wrap justify-between gap-2"
+        className="flex flex-wrap gap-2"
         data-testid={dataTestId}
       >
-        {filteredOptions.map((v) => {
-          return (
-            <button
-              onClick={() => updateOption(option.id, v)}
-              key={v}
-              className={clx(
-                "border-ui-border-base bg-ui-bg-subtle border text-small-regular h-10 rounded-rounded p-2 flex-1 ",
-                {
-                  "border-ui-border-interactive": v === current,
-                  "hover:shadow-elevation-card-rest transition-shadow ease-in-out duration-150":
-                    v !== current,
-                }
-              )}
-              disabled={disabled}
-              data-testid="option-button"
-            >
-              {v}
-            </button>
-          )
-        })}
+        {filteredOptions.map((value) => (
+          <button
+            onClick={() => updateOption(option.id, value)}
+            key={value}
+            className={clx(
+              "min-h-11 min-w-20 rounded-full border px-5 text-xs font-medium transition-all duration-200",
+              {
+                "border-[#171a19] bg-[#171a19] text-white":
+                  value === current,
+                "border-[#d7d1c7] bg-white text-[#424642] hover:border-[#806b50]":
+                  value !== current,
+              }
+            )}
+            disabled={disabled}
+            data-testid="option-button"
+          >
+            {value}
+          </button>
+        ))}
       </div>
     </div>
   )

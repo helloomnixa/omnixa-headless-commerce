@@ -16,7 +16,7 @@ const SideMenuItems = {
   Home: "/",
   Shop: "/store",
   Account: "/account",
-  Cart: "/cart",
+  Bag: "/cart",
 }
 
 type SideMenuProps = {

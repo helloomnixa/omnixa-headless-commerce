@@ -70,7 +70,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
           leaveTo="opacity-0"
         >
           <div
-            className="bg-white flex flex-col gap-y-3 justify-center items-center text-large-regular p-4 h-full w-full border-t border-gray-200"
+            className="flex h-full w-full flex-col items-center justify-center gap-y-3 border-t border-[#ded9cf] bg-[#faf9f6]/95 p-4 text-large-regular shadow-[0_-15px_40px_rgba(44,37,28,0.08)] backdrop-blur-lg"
             data-testid="mobile-actions"
           >
             <div className="flex items-center gap-x-2">
@@ -127,7 +127,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                   ? "Select variant"
                   : !inStock
                   ? "Out of stock"
-                  : "Add to cart"}
+                  : "Add to bag"}
               </Button>
             </div>
           </div>
