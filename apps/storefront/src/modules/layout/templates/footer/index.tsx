@@ -75,9 +75,12 @@ export default async function Footer() {
           </div>
 
           <div>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-white">
-              Customer care
-            </p>
+            <LocalizedClientLink
+              href="/customer-service"
+              className="mb-5 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:text-[#c8ff65]"
+            >
+              Customer service
+            </LocalizedClientLink>
             <ul className="space-y-3 text-sm text-[#aeb3af]">
               <li>
                 <LocalizedClientLink
